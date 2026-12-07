@@ -1,0 +1,85 @@
+.my-cinema {
+  width: min(1120px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: clamp(28px, 6vw, 72px) 0 72px;
+}
+.cinema-banner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  justify-content: space-between;
+  align-items: center;
+  padding: clamp(24px, 5vw, 58px);
+  background: radial-gradient(ellipse at top right, #f5dcad, transparent 70%), #fff3dd;
+  border: 1px solid #ead8b6;
+  border-radius: 26px;
+}
+.cinema-banner h1 {
+  margin: 0;
+  font-size: clamp(2.1rem, 6vw, 4rem);
+  font-weight: 800;
+  letter-spacing: -.065em;
+  line-height: 1.12;
+}
+.cinema-banner p:last-child { margin: 14px 0 0; color: var(--muted); }
+.cinema-total {
+  min-width: 124px;
+  padding: 16px 20px;
+  border: 1px solid #ead8b6;
+  border-radius: 18px;
+  background: #ffffffab;
+  color: var(--accent);
+}
+.cinema-total > span { display: block; font-size: .875rem; }
+.cinema-total strong { font-size: 2.6rem; line-height: 1.2; }
+.cinema-total small { margin-left: 5px; font-size: .9rem; }
+.cinema-shelf { margin-top: 38px; }
+.cinema-shelf-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.cinema-shelf h2 { margin: 0; font-size: 1.4rem; font-weight: 700; }
+.cinema-shelf-heading a { color: var(--accent); font-weight: 700; }
+.cinema-posters {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cinema-posters a { display: block; font-weight: 700; }
+.cinema-posters img, .cinema-placeholder {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  border-radius: 14px;
+  margin-bottom: 9px;
+  object-fit: cover;
+  background: var(--surface);
+}
+.cinema-placeholder { display: grid; place-items: center; color: var(--muted); }
+.cinema-empty {
+  padding: 36px 16px;
+  text-align: center;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+}
+.cinema-empty > span { color: var(--accent); font-size: 2rem; }
+.cinema-empty h3 { margin: 6px 0; font-weight: 700; }
+.cinema-empty p { color: var(--muted); }
+.cinema-empty a {
+  display: inline-block;
+  margin-top: 18px;
+  padding: 11px 18px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+}
+@media (max-width: 620px) {
+  .cinema-posters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

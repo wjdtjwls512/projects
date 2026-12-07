@@ -3,17 +3,25 @@
 @font-face {
     font-family: 'pretendard';
     src: url(../fonts/Pretendard-Bold.woff2);
+    font-weight: 700;
 }
 
 :root {
   font-family: "pretendard", system-ui, sans-serif;
-  color: #f5f2ea;
-  background: #11110f;
+  --page: #faf8f3;
+  --surface: #f1ece3;
+  --ink: #26221c;
+  --muted: #665d50;
+  --accent: #8b4b10;
+  --line: #ded6c9;
+  color-scheme: light;
+  color: var(--ink);
+  background: var(--page);
   font-synthesis: none;
 }
 
 * { box-sizing: border-box; }
-body { margin: 0; min-width: 320px; background: #11110f; }
+body { margin: 0; min-width: 320px; background: var(--page); }
 button { font: inherit; }
 
 @font-face {
