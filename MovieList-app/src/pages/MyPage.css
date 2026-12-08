@@ -83,3 +83,36 @@
 @media (max-width: 620px) {
   .cinema-posters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+.cinema-picker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+  margin-top: 20px;
+  padding: clamp(20px, 4vw, 32px);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: #fff;
+}
+.cinema-picker h2 { margin: 0; font-size: 1.4rem; font-weight: 700; }
+.cinema-picker p { margin: 6px 0 0; color: var(--muted); overflow-wrap: anywhere; }
+.cinema-picker-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  color: var(--accent);
+  font-weight: 700;
+}
+.cinema-picker-actions button {
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+}
+.cinema-picker-actions button:hover { background: #69370b; }
+.cinema-picker-actions a:hover { text-decoration: underline; }
