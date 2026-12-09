@@ -2,10 +2,14 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import Menu from "../components/Menu";
 import { getFavorites } from "../lib/favorites";
+import { getWatched } from "../lib/watched";
 import "./MyPage.css";
+
+const watchedDate = new Intl.DateTimeFormat("ko-KR", { dateStyle: "medium" });
 
 const MyPage = () => {
   const favorites = getFavorites();
+  const watched = getWatched();
   const [pickedId, setPickedId] = useState<number>();
   const picked = favorites.find((movie) => movie.id === pickedId);
 
@@ -76,6 +80,26 @@ const MyPage = () => {
               <h3>마음에 드는 영화를 모아보세요</h3>
               <p>영화 상세 화면에서 찜하면 여기에 표시돼요.</p>
               <Link to="/">영화 둘러보기 →</Link>
+            </div>
+          )}
+        </section>
+        <section className="cinema-shelf" aria-labelledby="cinema-watched-title">
+          <div className="cinema-shelf-heading">
+            <h2 id="cinema-watched-title">본 영화 기록</h2>
+            <span>{watched.length}편</span>
+          </div>
+          {watched.length > 0 ? (
+            <ul className="cinema-watched-list">
+              {watched.map((movie) => (
+                <li key={movie.id}>
+                  <Link to={`/movie/${movie.id}`}>{movie.title}</Link>
+                  <time dateTime={movie.watchedAt}>{watchedDate.format(new Date(movie.watchedAt))}</time>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <div className="cinema-empty">
+              <p>영화 상세 화면에서 ‘봤어요’를 누르면 여기에 기록돼요.</p>
             </div>
           )}
         </section>

@@ -5,6 +5,8 @@ import Menu from "../components/Menu";
 import "./MovieInfo.css";
 import { isFavorite, toggleFavorite } from "../lib/favorites";
 
+import { getWatched, toggleWatched } from "../lib/watched";
+
 const API_KEY = import.meta.env.VITE_API_KEY;
 
 interface MovieItem {
@@ -22,6 +24,8 @@ const MovieInfo = () => {
   const [movieInfo, setMovieInfo] = useState<MovieItem | null>(null);
   const [favorite, setFavorite] = useState(false);
 
+  const [watched, setWatched] = useState(false);
+
   useEffect(() => {
     const url = `https://api.themoviedb.org/3/movie/${id}?api_key=${API_KEY}&language=ko-KR`;
     const getMovieInfoData = async () => {
@@ -29,6 +33,7 @@ const MovieInfo = () => {
         const movieInfo = await axios.get(url);
         setMovieInfo(movieInfo.data);
         setFavorite(isFavorite(movieInfo.data.id));
+        setWatched(getWatched().some((movie) => movie.id === movieInfo.data.id));
       } catch (error) {
         console.log(error);
       }
@@ -62,7 +67,19 @@ const MovieInfo = () => {
               <span>{movieInfo.release_date || "개봉일 미정"}</span>
             </div>
             <p className="overview">{movieInfo.overview || "아직 등록된 줄거리가 없습니다."}</p>
-            <div className="detail-actions"><button onClick={() => setFavorite(toggleFavorite(movieInfo))}>{favorite ? "♥ 찜한 영화" : "♡ 찜하기"}</button><button onClick={() => nav(-1)}>← 목록으로 돌아가기</button></div>
+            <div className="detail-actions">
+              <button type="button" onClick={() => setFavorite(toggleFavorite(movieInfo))}>
+                {favorite ? "♥ 찜한 영화" : "♡ 찜하기"}
+              </button>
+              <button
+                type="button"
+                aria-pressed={watched}
+                onClick={() => setWatched(toggleWatched(movieInfo))}
+              >
+                {watched ? "✓ 봤어요" : "봤어요"}
+              </button>
+              <button type="button" onClick={() => nav(-1)}>← 목록으로 돌아가기</button>
+            </div>
           </div>
         </div>
       </main>

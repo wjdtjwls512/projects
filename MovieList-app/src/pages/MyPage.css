@@ -116,3 +116,24 @@
 }
 .cinema-picker-actions button:hover { background: #69370b; }
 .cinema-picker-actions a:hover { text-decoration: underline; }
+
+.cinema-watched-list {
+  margin: 0;
+  padding: 0 20px;
+  list-style: none;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: #fff;
+}
+.cinema-watched-list li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px 16px;
+  padding: 14px 0;
+}
+.cinema-watched-list li + li { border-top: 1px solid var(--line); }
+.cinema-watched-list a { font-weight: 700; }
+.cinema-watched-list a:hover { text-decoration: underline; }
+.cinema-watched-list time { color: var(--muted); font-size: .875rem; }
