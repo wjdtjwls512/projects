@@ -94,6 +94,7 @@ const MyPage = () => {
                 <li key={movie.id}>
                   <Link to={`/movie/${movie.id}`}>{movie.title}</Link>
                   <time dateTime={movie.watchedAt}>{watchedDate.format(new Date(movie.watchedAt))}</time>
+                  {movie.note && <p className="cinema-watch-note">{movie.note}</p>}
                 </li>
               ))}
             </ul>

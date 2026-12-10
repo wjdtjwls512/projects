@@ -137,3 +137,10 @@
 .cinema-watched-list a { font-weight: 700; }
 .cinema-watched-list a:hover { text-decoration: underline; }
 .cinema-watched-list time { color: var(--muted); font-size: .875rem; }
+
+.cinema-watch-note {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}

@@ -21,3 +21,30 @@
 .empty-page { min-height: calc(100vh - 82px); padding: clamp(80px, 14vw, 170px) 5vw; }
 .empty-page > p:last-child { color: var(--muted); }
 @media (max-width: 670px) { .Info { padding: 56px 20px; } .info-section { grid-template-columns: 1fr; gap: 58px; } .detail-poster { width: min(74vw, 340px); margin: auto; } .detail-copy h1 { font-size: 46px; } .empty-page { padding: 96px 20px; } }
+
+.watch-note {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  margin-top: 24px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+}
+.watch-note label, .watch-note small { grid-column: 1 / -1; }
+.watch-note label { font-weight: 700; }
+.watch-note input {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.watch-note button {
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+}
+.watch-note small { color: var(--muted); }

@@ -5,7 +5,7 @@ import Menu from "../components/Menu";
 import "./MovieInfo.css";
 import { isFavorite, toggleFavorite } from "../lib/favorites";
 
-import { getWatched, toggleWatched } from "../lib/watched";
+import { getWatched, saveWatchedNote, toggleWatched } from "../lib/watched";
 
 const API_KEY = import.meta.env.VITE_API_KEY;
 
@@ -25,6 +25,8 @@ const MovieInfo = () => {
   const [favorite, setFavorite] = useState(false);
 
   const [watched, setWatched] = useState(false);
+  const [note, setNote] = useState("");
+  const [noteStatus, setNoteStatus] = useState("");
 
   useEffect(() => {
     const url = `https://api.themoviedb.org/3/movie/${id}?api_key=${API_KEY}&language=ko-KR`;
@@ -33,7 +35,10 @@ const MovieInfo = () => {
         const movieInfo = await axios.get(url);
         setMovieInfo(movieInfo.data);
         setFavorite(isFavorite(movieInfo.data.id));
-        setWatched(getWatched().some((movie) => movie.id === movieInfo.data.id));
+        const record = getWatched().find((movie) => movie.id === movieInfo.data.id);
+        setWatched(Boolean(record));
+        setNote(record?.note ?? "");
+        setNoteStatus("");
       } catch (error) {
         console.log(error);
       }
@@ -74,12 +79,39 @@ const MovieInfo = () => {
               <button
                 type="button"
                 aria-pressed={watched}
-                onClick={() => setWatched(toggleWatched(movieInfo))}
+                onClick={() => {
+                  if (watched && note.trim() && !window.confirm("관람 기록과 감상평을 함께 삭제할까요?")) return;
+                  setWatched(toggleWatched(movieInfo));
+                  setNote("");
+                  setNoteStatus("");
+                }}
               >
                 {watched ? "✓ 봤어요" : "봤어요"}
               </button>
               <button type="button" onClick={() => nav(-1)}>← 목록으로 돌아가기</button>
             </div>
+            {watched && (
+              <form className="watch-note" onSubmit={(event) => {
+                event.preventDefault();
+                try {
+                  const saved = saveWatchedNote(movieInfo.id, note);
+                  setNoteStatus(saved ? "저장했어요." : "먼저 관람 기록을 추가해 주세요.");
+                } catch {
+                  setNoteStatus("감상평을 저장할 수 없어요.");
+                }
+              }}>
+                <label htmlFor="watch-note">한 줄 감상평</label>
+                <input id="watch-note" type="text" maxLength={120} value={note}
+                  placeholder="가장 기억에 남는 장면이나 느낌"
+                  onChange={(event) => {
+                    setNote(event.target.value);
+                    setNoteStatus("");
+                  }}
+                />
+                <button type="submit">저장</button>
+                <small>{note.length}/120<span role="status">{noteStatus && ` · ${noteStatus}`}</span></small>
+              </form>
+            )}
           </div>
         </div>
       </main>
