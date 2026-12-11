@@ -144,3 +144,22 @@
   color: var(--muted);
   overflow-wrap: anywhere;
 }
+
+.cinema-watch-search {
+  display: grid;
+  gap: 6px;
+  max-width: 360px;
+  margin-bottom: 16px;
+}
+.cinema-watch-search label { color: var(--muted); font-size: .875rem; }
+.cinema-watch-search input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+}
+.cinema-watch-search input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}

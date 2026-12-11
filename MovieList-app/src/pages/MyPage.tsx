@@ -10,6 +10,13 @@ const watchedDate = new Intl.DateTimeFormat("ko-KR", { dateStyle: "medium" });
 const MyPage = () => {
   const favorites = getFavorites();
   const watched = getWatched();
+  const [watchQuery, setWatchQuery] = useState("");
+  const query = watchQuery.trim().normalize("NFC").toLowerCase();
+  const visibleWatched = watched.filter((movie) =>
+    [movie.title, movie.note ?? ""].some((value) =>
+      value.normalize("NFC").toLowerCase().includes(query),
+    ),
+  );
   const [pickedId, setPickedId] = useState<number>();
   const picked = favorites.find((movie) => movie.id === pickedId);
 
@@ -86,11 +93,23 @@ const MyPage = () => {
         <section className="cinema-shelf" aria-labelledby="cinema-watched-title">
           <div className="cinema-shelf-heading">
             <h2 id="cinema-watched-title">본 영화 기록</h2>
-            <span>{watched.length}편</span>
+            <span role="status">{query ? `검색 결과 ${visibleWatched.length}편` : `${watched.length}편`}</span>
           </div>
-          {watched.length > 0 ? (
+          {watched.length > 0 && (
+            <div className="cinema-watch-search">
+              <label htmlFor="cinema-watch-query">관람 기록 검색</label>
+              <input
+                id="cinema-watch-query"
+                type="search"
+                placeholder="영화 제목 또는 감상평"
+                value={watchQuery}
+                onChange={(event) => setWatchQuery(event.target.value)}
+              />
+            </div>
+          )}
+          {visibleWatched.length > 0 ? (
             <ul className="cinema-watched-list">
-              {watched.map((movie) => (
+              {visibleWatched.map((movie) => (
                 <li key={movie.id}>
                   <Link to={`/movie/${movie.id}`}>{movie.title}</Link>
                   <time dateTime={movie.watchedAt}>{watchedDate.format(new Date(movie.watchedAt))}</time>
@@ -100,7 +119,9 @@ const MyPage = () => {
             </ul>
           ) : (
             <div className="cinema-empty">
-              <p>영화 상세 화면에서 ‘봤어요’를 누르면 여기에 기록돼요.</p>
+              <p>{watched.length > 0
+                ? "검색어와 일치하는 관람 기록이 없어요."
+                : "영화 상세 화면에서 ‘봤어요’를 누르면 여기에 기록돼요."}</p>
             </div>
           )}
         </section>
