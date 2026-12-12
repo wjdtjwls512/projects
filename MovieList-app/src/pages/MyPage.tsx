@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import Menu from "../components/Menu";
 import { getFavorites } from "../lib/favorites";
-import { getWatched } from "../lib/watched";
+import { downloadWatchedCsv, getWatched } from "../lib/watched";
 import "./MyPage.css";
 
 const watchedDate = new Intl.DateTimeFormat("ko-KR", { dateStyle: "medium" });
@@ -121,6 +121,11 @@ const MyPage = () => {
                   <option value="title">제목순</option>
                 </select>
               </div>
+              <button className="cinema-watch-export" type="button"
+                disabled={visibleWatched.length === 0}
+                onClick={() => downloadWatchedCsv(visibleWatched)}>
+                {query ? "검색 결과 CSV 다운로드" : "CSV 다운로드"}
+              </button>
             </div>
           )}
           {visibleWatched.length > 0 ? (

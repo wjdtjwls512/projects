@@ -173,3 +173,15 @@
   gap: 0 12px;
 }
 .cinema-watch-tools > :first-child { flex: 1 1 240px; }
+
+.cinema-watch-export {
+  margin-bottom: 16px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--accent);
+  font-weight: 700;
+  cursor: pointer;
+}
+.cinema-watch-export:disabled { opacity: .55; cursor: default; }
