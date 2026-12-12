@@ -11,12 +11,17 @@ const MyPage = () => {
   const favorites = getFavorites();
   const watched = getWatched();
   const [watchQuery, setWatchQuery] = useState("");
+  const [watchOrder, setWatchOrder] = useState("newest");
   const query = watchQuery.trim().normalize("NFC").toLowerCase();
   const visibleWatched = watched.filter((movie) =>
     [movie.title, movie.note ?? ""].some((value) =>
       value.normalize("NFC").toLowerCase().includes(query),
     ),
-  );
+  ).sort((first, second) => {
+    if (watchOrder === "title") return first.title.localeCompare(second.title, "ko");
+    if (watchOrder === "oldest") return first.watchedAt.localeCompare(second.watchedAt);
+    return second.watchedAt.localeCompare(first.watchedAt);
+  });
   const [pickedId, setPickedId] = useState<number>();
   const picked = favorites.find((movie) => movie.id === pickedId);
 
@@ -96,15 +101,26 @@ const MyPage = () => {
             <span role="status">{query ? `검색 결과 ${visibleWatched.length}편` : `${watched.length}편`}</span>
           </div>
           {watched.length > 0 && (
-            <div className="cinema-watch-search">
-              <label htmlFor="cinema-watch-query">관람 기록 검색</label>
-              <input
-                id="cinema-watch-query"
-                type="search"
-                placeholder="영화 제목 또는 감상평"
-                value={watchQuery}
-                onChange={(event) => setWatchQuery(event.target.value)}
-              />
+            <div className="cinema-watch-tools">
+              <div className="cinema-watch-search">
+                <label htmlFor="cinema-watch-query">관람 기록 검색</label>
+                <input
+                  id="cinema-watch-query"
+                  type="search"
+                  placeholder="영화 제목 또는 감상평"
+                  value={watchQuery}
+                  onChange={(event) => setWatchQuery(event.target.value)}
+                />
+              </div>
+              <div className="cinema-watch-search">
+                <label htmlFor="cinema-watch-order">정렬</label>
+                <select id="cinema-watch-order" value={watchOrder}
+                  onChange={(event) => setWatchOrder(event.target.value)}>
+                  <option value="newest">최신 기록순</option>
+                  <option value="oldest">오래된 기록순</option>
+                  <option value="title">제목순</option>
+                </select>
+              </div>
             </div>
           )}
           {visibleWatched.length > 0 ? (
